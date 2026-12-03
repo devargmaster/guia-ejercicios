@@ -27,7 +27,7 @@ function imagen(ej, clase) {
 
 function vistaLista() {
   document.title = 'Guía de ejercicios';
-  const chips = ['Todos', '★ Favoritos', ...CATEGORIAS];
+  const chips = ['Todos', '★ Favoritos', 'Sin equipo', ...CATEGORIAS];
   app.innerHTML = `
     <header class="portada">
       <div class="fila">
@@ -45,7 +45,7 @@ function vistaLista() {
   const pintar = () => {
     const q = norm(estado.q.trim());
     const lista = EJERCICIOS.filter((e) =>
-      (estado.cat === 'Todos' || (estado.cat === '★ Favoritos' ? favs.has(e.id) : e.categoria === estado.cat)) &&
+      (estado.cat === 'Todos' || (estado.cat === '★ Favoritos' ? favs.has(e.id) : estado.cat === 'Sin equipo' ? e.equipo === 'Sin equipo' : e.categoria === estado.cat)) &&
       (!q || norm(`${e.nombre} ${e.musculos} ${e.categoria} ${e.equipo}`).includes(q)));
     grilla.innerHTML = lista.length ? lista.map((e) => `
       <a class="tarjeta" href="#/e/${e.id}">

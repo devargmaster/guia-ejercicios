@@ -90,6 +90,7 @@ function dibujarProps(g, props = []) {
       el('line', { class: 'prop-linea', x1: pr.x2, y1: pr.y, x2: pr.x2, y2: SUELO }, g);
       el('line', { class: 'prop-barra', x1: pr.x1 - 4, y1: pr.y, x2: pr.x2 + 4, y2: pr.y }, g);
     }
+    if (pr.t === 'cajon') el('rect', { class: 'prop-caja', x: pr.x1, y: pr.y, width: pr.x2 - pr.x1, height: SUELO - pr.y, rx: 2 }, g);
     if (pr.t === 'pared') el('rect', { class: 'prop-suave', x: pr.x - 8, y: 0, width: 8, height: SUELO }, g);
   }
 }
@@ -109,8 +110,8 @@ function encuadrar(ej, modo) {
   }
   for (const pr of ej.props || []) {
     if (pr.t === 'barra') { y0 = Math.min(y0, pr.y); x0 = Math.min(x0, pr.x1); x1 = Math.max(x1, pr.x2); }
-    if (pr.t === 'banco') { x0 = Math.min(x0, pr.x1); x1 = Math.max(x1, pr.x2); }
-    if (pr.t === 'pared') x0 = Math.min(x0, pr.x - 8);
+    if (pr.t === 'banco' || pr.t === 'cajon') { x0 = Math.min(x0, pr.x1); x1 = Math.max(x1, pr.x2); }
+    if (pr.t === 'pared') { x0 = Math.min(x0, pr.x - 8); x1 = Math.max(x1, pr.x); }
   }
   const abajo = SUELO + 7, top = Math.max(0, y0 - 14);
   if (modo === 'ancho') return [0, top, 200, abajo - top];

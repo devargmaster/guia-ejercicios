@@ -1,5 +1,5 @@
 // Cache-first: la app funciona sin conexión. Subí la versión al cambiar archivos.
-const CACHE = 'guia-ejercicios-v1';
+const CACHE = 'guia-ejercicios-v2';
 const ARCHIVOS = ['./', './index.html', './styles.css', './app.js', './figura.js', './ejercicios.js',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
