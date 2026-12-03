@@ -101,5 +101,11 @@ polygon.torso.foco { fill: var(--accent); }
 .prop { fill: var(--prop); }
 .prop-suave { fill: var(--prop-soft); }
 .prop-caja { fill: var(--prop-soft); stroke: var(--prop); stroke-width: 2; }
-.prop-linea { stroke: var(--prop); stroke-width: 4; stroke-linecap: round; }
+.prop-respaldo { fill: none; stroke: var(--prop); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.prop-polea { fill: var(--surface); stroke: var(--prop); stroke-width: 2.5; }
+.prop-palanca { stroke: var(--prop); stroke-width: 5; stroke-linecap: round; }
+.prop-rodillo { fill: var(--prop); stroke: var(--fig); stroke-width: 1.5; }
+.cable { stroke: var(--muted); stroke-width: 1.6; }
+.agarre { fill: var(--prop); stroke: var(--fig); stroke-width: 1.2; }
+.prop-linea { fill: none; stroke: var(--prop); stroke-width: 4; stroke-linecap: round; }
 .prop-barra { stroke: var(--prop); stroke-width: 5; stroke-linecap: round; }

@@ -10,6 +10,8 @@ const FRENTE = { hip: [100, 112], torso: 180, head: 0, armN: { a: [10, 8] }, leg
 const MANOS_PISO = { armN: { to: [124, 178], bend: -1 }, armF: { to: [120, 178], bend: -1 } };
 const TABLA_ARRIBA = { hip: [78.5, 149], torso: 110.5, head: 0, ...MANOS_PISO, legN: { to: [14, 173] }, legF: { to: [16, 173] } };
 const CUADRUPEDIA = { hip: [70, 142], torso: 107, head: 0, armN: { a: [0, 0] }, armF: { a: [-2, -2] }, legN: { a: [0, -90] }, legF: { a: [0, -90] }, feet: -90 };
+const SENTADO = { hip: [80, 144], torso: 180, head: 0, armN: { a: [15, 20] }, armF: { a: [12, 18] }, legN: { to: [114, 178] }, legF: { to: [110, 178] } };
+const ASIENTO = { t: 'asiento', x1: 58, x2: 106, y: 150, respaldo: [[70, 148], [67, 78]] };
 const BOCA_ARRIBA = { hip: [100, 174], torso: -90, head: 0, armN: { a: [90, 90] }, armF: { a: [90, 90] } };
 
 export const EJERCICIOS = [
@@ -806,6 +808,278 @@ export const EJERCICIOS = [
     poses: [
       { hip: [96, 144], torso: 180, head: 0, armN: { a: [20, 40] }, armF: { a: [16, 36] }, legN: { to: [130, 178] }, legF: { to: [62, 176] } },
       { hip: [106, 146], torso: 180, head: 0, armN: { a: [20, 40] }, armF: { a: [16, 36] }, legN: { to: [130, 178] }, legF: { to: [62, 176] } },
+    ],
+  },
+  // ---------- Máquinas y poleas ----------
+  {
+    id: 'prensa-piernas', nombre: 'Prensa de piernas', categoria: 'Piernas', maquina: true,
+    musculos: 'Cuádriceps, glúteos, isquiotibiales', equipo: 'Máquina de prensa', nivel: 'Principiante', dosis: '3 × 10–12',
+    pasos: [
+      'Sentate con la espalda y la cola bien apoyadas en el respaldo.',
+      'Apoyá los pies en el centro de la plataforma, al ancho de la cadera, y destrabá el seguro.',
+      'Bajá la plataforma doblando las rodillas hasta unos 90°, sin despegar la cola.',
+      'Empujá con todo el pie hasta casi estirar las piernas, sin trabar las rodillas.',
+    ],
+    errores: ['Trabar las rodillas arriba.', 'Bajar tanto que se despega la cola del asiento.', 'Rodillas que se cierran hacia adentro.'],
+    respiracion: 'Inhalá al bajar, exhalá al empujar.',
+    foco: ['piernas'],
+    props: [
+      { t: 'linea', p: [[22, 113], [64, 156], [96, 160]], w: 7 }, { t: 'linea', p: [[64, 160], [64, 183]] }, { t: 'linea', p: [[90, 161], [90, 183]] },
+      { t: 'linea', p: [[108, 118], [152, 74]], w: 3 }, { t: 'linea', p: [[120, 183], [152, 74]], w: 4 },
+      { t: 'plataforma', en: 'pieN', ang: 225, largo: 46 },
+    ],
+    poses: [
+      { hip: [70, 150], torso: -135, head: 0, armN: { a: [45, 70] }, armF: { a: [43, 68] }, legN: { to: [100, 108] }, legF: { to: [96, 108] }, feet: 225 },
+      { hip: [70, 150], torso: -135, head: 0, armN: { a: [45, 70] }, armF: { a: [43, 68] }, legN: { to: [111, 97] }, legF: { to: [107, 97] }, feet: 225 },
+    ],
+  },
+  {
+    id: 'extension-cuadriceps', nombre: 'Extensión de cuádriceps (sillón)', categoria: 'Piernas', maquina: true,
+    musculos: 'Cuádriceps', equipo: 'Máquina de extensión', nivel: 'Principiante', dosis: '3 × 12–15',
+    pasos: [
+      'Regulá el respaldo para que la rodilla quede alineada con el eje de la máquina.',
+      'Apoyá el rodillo sobre los tobillos, adelante, y agarrá las manijas del asiento.',
+      'Estirá las piernas hasta quedar casi rectas y apretá el cuádriceps un segundo.',
+      'Bajá despacio sin dejar que el peso golpee.',
+    ],
+    errores: ['Despegar la cola del asiento.', 'Bajar de golpe.', 'Rodillo apoyado sobre el empeine o la canilla.'],
+    respiracion: 'Exhalá al estirar, inhalá al bajar.',
+    foco: ['piernas'],
+    props: [{ ...ASIENTO }, { t: 'linea', p: [[116, 146], [124, 160], [124, 183]] }, { t: 'rodillo', en: 'tobilloN' }],
+    poses: [
+      { ...SENTADO, legN: { a: [90, 5] }, legF: { a: [90, 3] } },
+      { ...SENTADO, legN: { a: [90, 82] }, legF: { a: [90, 80] } },
+    ],
+  },
+  {
+    id: 'curl-femoral', nombre: 'Curl femoral sentado', categoria: 'Piernas', maquina: true,
+    musculos: 'Isquiotibiales', equipo: 'Máquina de curl femoral', nivel: 'Principiante', dosis: '3 × 12',
+    pasos: [
+      'Regulá el respaldo para que la rodilla quede alineada con el eje de la máquina.',
+      'Apoyá el rodillo de abajo detrás de los tobillos y bajá el apoyo de los muslos hasta que quede firme.',
+      'Doblá las rodillas llevando los talones hacia abajo y atrás.',
+      'Volvé despacio hasta casi estirar las piernas.',
+    ],
+    errores: ['Levantar la cadera del asiento.', 'Hacer un recorrido corto.', 'Soltar el peso al volver.'],
+    respiracion: 'Exhalá al doblar, inhalá al volver.',
+    foco: ['piernas'],
+    props: [{ ...ASIENTO }, { t: 'rect', x: 96, y: 131, w: 22, h: 7 }, { t: 'linea', p: [[116, 146], [128, 160], [128, 183]] }, { t: 'rodillo', en: 'tobilloN' }],
+    poses: [
+      { ...SENTADO, legN: { a: [90, 82] }, legF: { a: [90, 80] } },
+      { ...SENTADO, legN: { a: [90, -15] }, legF: { a: [90, -17] } },
+    ],
+  },
+  {
+    id: 'sentadilla-smith', nombre: 'Sentadilla en máquina Smith', categoria: 'Piernas', maquina: true,
+    musculos: 'Cuádriceps, glúteos', equipo: 'Máquina Smith', nivel: 'Intermedio', dosis: '3 × 10',
+    pasos: [
+      'Ubicá la barra a la altura de los hombros y pasá por debajo: la barra apoya en la espalda alta.',
+      'Adelantá un poco los pies respecto de la barra, al ancho de los hombros, y destrabá girando la barra.',
+      'Bajá llevando la cadera atrás hasta que los muslos queden paralelos al piso.',
+      'Empujá con todo el pie para subir y volvé a trabar la barra al terminar.',
+    ],
+    errores: ['Pies justo debajo de la barra (carga las rodillas).', 'Apoyar la barra sobre el cuello.', 'Olvidarse de trabar la barra.'],
+    respiracion: 'Inhalá al bajar, exhalá al subir.',
+    foco: ['piernas'],
+    props: [{ t: 'linea', p: [[100, 14], [100, 183]], w: 3 }, { t: 'linea', p: [[86, 14], [114, 14]], w: 4 }, { t: 'disco', en: 'hombro', r: 7 }],
+    poses: [
+      { hip: [100, 112], torso: 180, head: 0, armN: { a: [-30, 170] }, armF: { a: [-34, 166] }, legN: { to: [112, 178] }, legF: { to: [108, 178] } },
+      { hip: [83.6, 146], torso: 160, head: 15, armN: { a: [-50, 150] }, armF: { a: [-54, 146] }, legN: { to: [112, 178] }, legF: { to: [108, 178] } },
+    ],
+  },
+  {
+    id: 'patada-gluteo-polea', nombre: 'Patada de glúteo en polea', categoria: 'Piernas', maquina: true,
+    musculos: 'Glúteo mayor', equipo: 'Polea baja con tobillera', nivel: 'Principiante', dosis: '3 × 12 por pierna',
+    pasos: [
+      'Colocá la tobillera en la polea baja y ajustala en un tobillo.',
+      'Parate mirando la máquina y agarrate de la estructura, con el torso un poco inclinado.',
+      'Llevá la pierna estirada hacia atrás apretando el glúteo.',
+      'Volvé despacio sin apoyar el pie. Cambiá de pierna.',
+    ],
+    errores: ['Arquear la zona lumbar para subir más.', 'Girar la cadera.', 'Usar envión.'],
+    respiracion: 'Exhalá al llevar la pierna atrás, inhalá al volver.',
+    foco: ['piernas'],
+    props: [{ t: 'linea', p: [[160, 60], [160, 183]], w: 5 }, { t: 'polea', x: 152, y: 176 }, { t: 'cable', desde: [152, 176], hasta: 'tobilloN' }],
+    poses: [
+      { hip: [100, 110], torso: 165, head: 10, armN: { to: [150, 96], bend: -1 }, armF: { to: [150, 100], bend: -1 }, legN: { a: [2, 0] }, legF: { to: [103, 178] } },
+      { hip: [100, 110], torso: 165, head: 10, armN: { to: [150, 96], bend: -1 }, armF: { to: [150, 100], bend: -1 }, legN: { a: [-40, -35] }, legF: { to: [103, 178] } },
+    ],
+  },
+  {
+    id: 'jalon-pecho', nombre: 'Jalón al pecho', categoria: 'Espalda', maquina: true,
+    musculos: 'Dorsales, bíceps, romboides', equipo: 'Máquina de jalón (polea alta)', nivel: 'Principiante', dosis: '3 × 10–12',
+    pasos: [
+      'Regulá el apoyo para que los muslos queden trabados debajo.',
+      'Agarrá la barra con las manos más abiertas que los hombros y sentate.',
+      'Con el pecho arriba y el torso apenas inclinado hacia atrás, tirá la barra hacia la parte alta del pecho.',
+      'Subí la barra despacio hasta estirar los brazos.',
+    ],
+    errores: ['Llevar la barra por detrás de la nuca.', 'Balancear el torso para tirar.', 'Subir los hombros hacia las orejas.'],
+    respiracion: 'Exhalá al tirar, inhalá al subir.',
+    foco: ['torso', 'brazos'],
+    props: [
+      { t: 'asiento', x1: 58, x2: 106, y: 150 }, { t: 'rect', x: 100, y: 131, w: 20, h: 7 }, { t: 'linea', p: [[110, 138], [124, 138], [124, 183]] },
+      { t: 'linea', p: [[40, 183], [40, 8], [84, 8]], w: 5 }, { t: 'polea', x: 86, y: 10 },
+      { t: 'cable', desde: [86, 10], hasta: 'manos' }, { t: 'agarre', en: 'manos' },
+    ],
+    poses: [
+      { ...SENTADO, armN: { to: [86, 46], bend: -1 }, armF: { to: [82, 46], bend: -1 } },
+      { ...SENTADO, torso: 186, armN: { to: [92, 100], bend: -1 }, armF: { to: [88, 100], bend: -1 } },
+    ],
+  },
+  {
+    id: 'remo-polea-baja', nombre: 'Remo sentado en polea baja', categoria: 'Espalda', maquina: true,
+    musculos: 'Dorsales, romboides, trapecio medio, bíceps', equipo: 'Polea baja', nivel: 'Principiante', dosis: '3 × 12',
+    pasos: [
+      'Sentate con los pies en el apoyo y las rodillas apenas dobladas.',
+      'Agarrá el maneral con la espalda recta y los brazos estirados.',
+      'Tirá hacia el abdomen llevando los codos atrás, cerca del cuerpo, y juntá los omóplatos.',
+      'Volvé despacio hasta estirar los brazos, sin redondear la espalda.',
+    ],
+    errores: ['Redondear la espalda al volver.', 'Tirar con impulso del torso.', 'Subir los hombros.'],
+    respiracion: 'Exhalá al tirar, inhalá al volver.',
+    foco: ['torso', 'brazos'],
+    props: [
+      { t: 'asiento', x1: 36, x2: 100, y: 156 }, { t: 'linea', p: [[140, 142], [146, 180]], w: 5 },
+      { t: 'linea', p: [[156, 100], [156, 183]], w: 5 }, { t: 'polea', x: 150, y: 150 },
+      { t: 'cable', desde: [150, 150], hasta: 'manos' }, { t: 'agarre', en: 'manos' },
+    ],
+    poses: [
+      { hip: [70, 150], torso: 172, head: 0, armN: { to: [118, 112], bend: -1 }, armF: { to: [114, 112], bend: -1 }, legN: { to: [134, 160] }, legF: { to: [130, 160] } },
+      { hip: [70, 150], torso: 184, head: 0, armN: { to: [92, 128], bend: -1 }, armF: { to: [88, 128], bend: -1 }, legN: { to: [134, 160] }, legF: { to: [130, 160] } },
+    ],
+  },
+  {
+    id: 'hiperextensiones', nombre: 'Hiperextensiones (banco romano)', categoria: 'Espalda', maquina: true,
+    musculos: 'Zona lumbar, glúteos, isquiotibiales', equipo: 'Banco de hiperextensiones', nivel: 'Principiante', dosis: '3 × 12–15',
+    pasos: [
+      'Regulá el apoyo para que quede justo debajo de la cadera, y trabá los tobillos bajo los rodillos.',
+      'Cruzá los brazos sobre el pecho.',
+      'Bajá el torso doblándote desde la cadera, con la espalda recta.',
+      'Subí hasta que el cuerpo quede en línea recta, sin pasarte hacia atrás.',
+    ],
+    errores: ['Subir de más arqueando la espalda.', 'Hacerlo con envión.', 'Apoyo muy alto, que no deja doblar la cadera.'],
+    respiracion: 'Inhalá al bajar, exhalá al subir.',
+    foco: ['torso'],
+    props: [
+      { t: 'rect', x: 100, y: 114, w: 14, h: 11 }, { t: 'linea', p: [[107, 125], [92, 183]], w: 5 },
+      { t: 'linea', p: [[47, 152], [47, 152]], w: 12 }, { t: 'linea', p: [[47, 152], [62, 176], [92, 183]], w: 4 }, { t: 'linea', p: [[50, 173], [72, 173]], w: 4 },
+    ],
+    poses: [
+      { hip: [100, 112], torso: 30, head: 0, armN: { a: [-130, 25] }, armF: { a: [-134, 21] }, legN: { to: [52, 160] }, legF: { to: [54, 160] } },
+      { hip: [100, 112], torso: 135, head: 0, armN: { a: [-25, 130] }, armF: { a: [-29, 126] }, legN: { to: [52, 160] }, legF: { to: [54, 160] } },
+    ],
+  },
+  {
+    id: 'press-pecho-maquina', nombre: 'Press de pecho en máquina', categoria: 'Pecho', maquina: true,
+    musculos: 'Pectorales, tríceps, hombros', equipo: 'Máquina de press de pecho', nivel: 'Principiante', dosis: '3 × 10–12',
+    pasos: [
+      'Regulá el asiento para que las manijas queden a la altura del medio del pecho.',
+      'Apoyá bien la espalda y agarrá las manijas.',
+      'Empujá hacia adelante hasta casi estirar los brazos.',
+      'Volvé despacio hasta que las manos queden a la altura del pecho.',
+    ],
+    errores: ['Despegar la espalda del respaldo.', 'Trabar los codos al estirar.', 'Manijas muy altas o muy bajas.'],
+    respiracion: 'Exhalá al empujar, inhalá al volver.',
+    foco: ['brazos', 'torso'],
+    props: [{ ...ASIENTO }, { t: 'linea', p: [[118, 34], [142, 34], [142, 183]], w: 5 }, { t: 'palanca', desde: [118, 34], hasta: 'manoN' }, { t: 'agarre', en: 'manos' }],
+    poses: [
+      { ...SENTADO, armN: { to: [104, 100], bend: -1 }, armF: { to: [100, 100], bend: -1 } },
+      { ...SENTADO, armN: { to: [128, 100], bend: -1 }, armF: { to: [124, 100], bend: -1 } },
+    ],
+  },
+  {
+    id: 'press-hombros-maquina', nombre: 'Press de hombros en máquina', categoria: 'Hombros', maquina: true,
+    musculos: 'Deltoides, tríceps', equipo: 'Máquina de press de hombros', nivel: 'Principiante', dosis: '3 × 10–12',
+    pasos: [
+      'Regulá el asiento para que las manijas queden a la altura de los hombros.',
+      'Apoyá la espalda en el respaldo y agarrá las manijas.',
+      'Empujá hacia arriba hasta casi estirar los brazos.',
+      'Bajá despacio hasta la altura de los hombros.',
+    ],
+    errores: ['Arquear la espalda baja.', 'Trabar los codos arriba.', 'Bajar solo hasta la mitad.'],
+    respiracion: 'Exhalá al empujar, inhalá al bajar.',
+    foco: ['brazos'],
+    props: [{ ...ASIENTO, respaldo: [[70, 148], [67, 70]] }, { t: 'linea', p: [[44, 40], [44, 183]], w: 5 }, { t: 'palanca', desde: [44, 40], hasta: 'manoN' }, { t: 'agarre', en: 'manos' }],
+    poses: [
+      { ...SENTADO, armN: { to: [92, 86], bend: -1 }, armF: { to: [88, 86], bend: -1 } },
+      { ...SENTADO, armN: { to: [86, 47], bend: -1 }, armF: { to: [82, 47], bend: -1 } },
+    ],
+  },
+  {
+    id: 'face-pull', nombre: 'Face pull en polea', categoria: 'Hombros', maquina: true,
+    musculos: 'Deltoides posterior, manguito rotador, trapecio', equipo: 'Polea con soga', nivel: 'Intermedio', dosis: '3 × 15',
+    pasos: [
+      'Colocá la soga en la polea a la altura de la cara.',
+      'Agarrá los extremos y dá unos pasos atrás con los brazos estirados.',
+      'Tirá hacia la cara separando las manos y llevando los codos altos y hacia atrás.',
+      'Volvé despacio hasta estirar los brazos.',
+    ],
+    errores: ['Codos más bajos que las manos.', 'Tirar con la espalda inclinada hacia atrás.', 'Usar demasiado peso.'],
+    respiracion: 'Exhalá al tirar, inhalá al volver.',
+    foco: ['brazos', 'torso'],
+    props: [{ t: 'linea', p: [[158, 30], [158, 183]], w: 5 }, { t: 'linea', p: [[158, 62], [152, 62]], w: 3 }, { t: 'polea', x: 150, y: 62 }, { t: 'cable', desde: [150, 62], hasta: 'manos' }, { t: 'agarre', en: 'manos' }],
+    poses: [
+      { ...PIE, armN: { to: [140, 66], bend: 1 }, armF: { to: [136, 66], bend: 1 } },
+      { ...PIE, armN: { to: [110, 56], bend: 1 }, armF: { to: [106, 56], bend: 1 } },
+    ],
+  },
+  {
+    id: 'triceps-polea', nombre: 'Tríceps en polea alta', categoria: 'Brazos', maquina: true,
+    musculos: 'Tríceps', equipo: 'Polea alta con barra o soga', nivel: 'Principiante', dosis: '3 × 12–15',
+    pasos: [
+      'Parate frente a la polea alta y agarrá la barra o la soga.',
+      'Pegá los codos a los costados del cuerpo, con el torso apenas inclinado.',
+      'Estirá los codos empujando hacia abajo hasta tener los brazos rectos.',
+      'Subí despacio hasta que los antebrazos queden un poco por encima de la horizontal.',
+    ],
+    errores: ['Separar los codos del cuerpo.', 'Ayudarse con el peso del cuerpo.', 'Subir las manos hasta la cara.'],
+    respiracion: 'Exhalá al empujar, inhalá al subir.',
+    foco: ['brazos'],
+    props: [{ t: 'linea', p: [[156, 14], [156, 183]], w: 5 }, { t: 'linea', p: [[156, 16], [148, 16]], w: 3 }, { t: 'polea', x: 146, y: 20 }, { t: 'cable', desde: [146, 20], hasta: 'manos' }, { t: 'agarre', en: 'manos' }],
+    poses: [
+      { ...PIE, torso: 174, armN: { a: [8, 120] }, armF: { a: [4, 116] } },
+      { ...PIE, torso: 174, armN: { a: [8, 12] }, armF: { a: [4, 8] } },
+    ],
+  },
+  {
+    id: 'curl-polea', nombre: 'Curl de bíceps en polea baja', categoria: 'Brazos', maquina: true,
+    musculos: 'Bíceps', equipo: 'Polea baja con barra', nivel: 'Principiante', dosis: '3 × 12',
+    pasos: [
+      'Parate frente a la polea baja y agarrá la barra con las palmas hacia arriba.',
+      'Pegá los codos a los costados.',
+      'Doblá los codos y subí la barra hacia el pecho.',
+      'Bajá despacio hasta estirar los brazos.',
+    ],
+    errores: ['Balancear el cuerpo.', 'Adelantar los codos.', 'Soltar el peso al bajar.'],
+    respiracion: 'Exhalá al subir, inhalá al bajar.',
+    foco: ['brazos'],
+    props: [{ t: 'linea', p: [[156, 100], [156, 183]], w: 5 }, { t: 'polea', x: 148, y: 174 }, { t: 'cable', desde: [148, 174], hasta: 'manos' }, { t: 'agarre', en: 'manos' }],
+    poses: [
+      { ...PIE, armN: { a: [4, 20] }, armF: { a: [0, 16] } },
+      { ...PIE, armN: { a: [6, 160] }, armF: { a: [2, 156] } },
+    ],
+  },
+  {
+    id: 'silla-romana', nombre: 'Elevación de piernas en silla romana', categoria: 'Core', maquina: true,
+    musculos: 'Abdomen, flexores de cadera', equipo: 'Silla romana (paralelas con respaldo)', nivel: 'Intermedio', dosis: '3 × 10–12',
+    pasos: [
+      'Apoyá los antebrazos en los soportes y la espalda en el respaldo, con las piernas colgando.',
+      'Subí las rodillas hacia el pecho hasta que los muslos pasen la horizontal.',
+      'Si podés, despegá un poco la cola del respaldo al final.',
+      'Bajá despacio sin balancearte.',
+    ],
+    errores: ['Balancear las piernas.', 'Despegar la espalda del respaldo al bajar.', 'Encoger los hombros.'],
+    respiracion: 'Exhalá al subir, inhalá al bajar.',
+    variante: 'Más difícil: con las piernas estiradas.',
+    foco: ['torso'],
+    props: [
+      { t: 'linea', p: [[86, 36], [86, 183]], w: 7 }, { t: 'linea', p: [[88, 85], [128, 85]], w: 6 },
+      { t: 'linea', p: [[128, 85], [128, 183]], w: 4 }, { t: 'linea', p: [[70, 182], [140, 182]], w: 4 },
+    ],
+    poses: [
+      { hip: [96, 100], torso: 180, head: 0, armN: { a: [0, 90] }, armF: { a: [-2, 88] }, legN: { a: [0, 0] }, legF: { a: [-2, -2] } },
+      { hip: [96, 100], torso: 180, head: 0, armN: { a: [0, 90] }, armF: { a: [-2, 88] }, legN: { a: [92, 0] }, legF: { a: [90, -2] } },
     ],
   },
 ];

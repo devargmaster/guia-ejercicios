@@ -92,7 +92,29 @@ function dibujarProps(g, props = []) {
     }
     if (pr.t === 'cajon') el('rect', { class: 'prop-caja', x: pr.x1, y: pr.y, width: pr.x2 - pr.x1, height: SUELO - pr.y, rx: 2 }, g);
     if (pr.t === 'pared') el('rect', { class: 'prop-suave', x: pr.x - 8, y: 0, width: 8, height: SUELO }, g);
+    // Máquinas: estructura (líneas), almohadillas (rect), asiento con respaldo y poleas
+    if (pr.t === 'linea') el('polyline', { class: 'prop-linea', points: pts(...pr.p), 'stroke-width': pr.w ?? 4 }, g);
+    if (pr.t === 'rect') el('rect', { class: 'prop-caja', x: pr.x, y: pr.y, width: pr.w, height: pr.h, rx: 3 }, g);
+    if (pr.t === 'asiento') {
+      const medio = (pr.x1 + pr.x2) / 2;
+      el('line', { class: 'prop-linea', x1: medio, y1: pr.y + 5, x2: medio, y2: SUELO }, g);
+      el('line', { class: 'prop-linea', x1: medio - 16, y1: SUELO - 1, x2: medio + 16, y2: SUELO - 1 }, g);
+      if (pr.respaldo) el('polyline', { class: 'prop-respaldo', points: pts(...pr.respaldo) }, g);
+      el('rect', { class: 'prop', x: pr.x1, y: pr.y, width: pr.x2 - pr.x1, height: 7, rx: 3 }, g);
+    }
+    if (pr.t === 'polea') el('circle', { class: 'prop-polea', cx: pr.x, cy: pr.y, r: 4 }, g);
   }
+}
+
+// Accesorios que siguen al cuerpo (cables, palancas, rodillos, agarres, plataforma)
+const DINAMICOS = new Set(['cable', 'palanca', 'agarre', 'rodillo', 'disco', 'plataforma']);
+function punto(s, nombre) {
+  const { N, F } = s.lados;
+  const medio = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  return {
+    manoN: N.mano, manoF: F.mano, manos: medio(N.mano, F.mano), tobilloN: N.tobillo, tobilloF: F.tobillo,
+    rodillaN: N.rodilla, hombro: s.hombro, pieN: medio(N.tobillo, N.punta),
+  }[nombre];
 }
 
 // Crea la figura dentro de un <svg> y devuelve un objeto para dibujar poses.
@@ -112,6 +134,11 @@ function encuadrar(ej, modo) {
     if (pr.t === 'barra') { y0 = Math.min(y0, pr.y); x0 = Math.min(x0, pr.x1); x1 = Math.max(x1, pr.x2); }
     if (pr.t === 'banco' || pr.t === 'cajon') { x0 = Math.min(x0, pr.x1); x1 = Math.max(x1, pr.x2); }
     if (pr.t === 'pared') { x0 = Math.min(x0, pr.x - 8); x1 = Math.max(x1, pr.x); }
+    const extra = [...(pr.p || []), ...(pr.respaldo || []), ...(pr.desde ? [pr.desde] : [])];
+    if (pr.t === 'rect') extra.push([pr.x, pr.y], [pr.x + pr.w, pr.y + pr.h]);
+    if (pr.t === 'asiento') extra.push([pr.x1, pr.y], [pr.x2, pr.y]);
+    if (pr.t === 'polea') extra.push([pr.x - 5, pr.y - 5], [pr.x + 5, pr.y + 5]);
+    for (const q of extra) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); }
   }
   const abajo = SUELO + 7, top = Math.max(0, y0 - 14);
   if (modo === 'ancho') return [0, top, 200, abajo - top];
@@ -138,6 +165,13 @@ export function crearFigura(svg, ej, modo = 'cuadrado') {
   const brazoF2 = frente ? el('polyline', { class: clase('brazos') }, svg) : null;
   const brazoN = el('polyline', { class: clase('brazos') }, svg);
   const conPesas = (ej.props || []).some((p) => p.t === 'mancuernas');
+  const dinamicos = (ej.props || []).filter((p) => DINAMICOS.has(p.t)).map((pr) => {
+    const tag = pr.t === 'cable' || pr.t === 'palanca' || pr.t === 'plataforma' ? 'line' : 'circle';
+    const clase = { cable: 'cable', palanca: 'prop-palanca', plataforma: 'prop-palanca', agarre: 'agarre', rodillo: 'prop-rodillo', disco: 'pesa' }[pr.t];
+    const r = { agarre: 4, rodillo: 6.5, disco: pr.r ?? 6 }[pr.t];
+    const n = pr.en === 'manos' && pr.t === 'agarre' ? 2 : 1;
+    return { pr, els: Array.from({ length: n }, () => el(tag, { class: clase, ...(r ? { r } : {}) }, svg)) };
+  });
   const pesas = conPesas ? [el('circle', { class: 'pesa', r: 6.5 }, svg), el('circle', { class: 'pesa', r: 6.5 }, svg)] : [];
 
   return {
@@ -152,6 +186,19 @@ export function crearFigura(svg, ej, modo = 'cuadrado') {
       else { torso.setAttribute('x1', s.cadera[0]); torso.setAttribute('y1', s.cadera[1]); torso.setAttribute('x2', s.hombro[0]); torso.setAttribute('y2', s.hombro[1]); }
       cabeza.setAttribute('cx', s.cabeza[0]); cabeza.setAttribute('cy', s.cabeza[1]);
       if (ojo) { const o = mover(mover(s.cabeza, s.mirada, 4.5), s.mirada + 90, 1.5); ojo.setAttribute('cx', o[0]); ojo.setAttribute('cy', o[1]); }
+      for (const { pr, els } of dinamicos) {
+        if (pr.t === 'cable' || pr.t === 'palanca') {
+          const b = punto(s, pr.hasta);
+          Object.entries({ x1: pr.desde[0], y1: pr.desde[1], x2: b[0], y2: b[1] }).forEach(([k, v]) => els[0].setAttribute(k, v));
+        } else if (pr.t === 'plataforma') {
+          const c = mover(punto(s, pr.en), pr.ang - 90, 5);
+          const a = mover(c, pr.ang, -(pr.largo ?? 44) / 2), b = mover(c, pr.ang, (pr.largo ?? 44) / 2);
+          Object.entries({ x1: a[0], y1: a[1], x2: b[0], y2: b[1] }).forEach(([k, v]) => els[0].setAttribute(k, v));
+        } else {
+          const ps = els.length === 2 ? [N.mano, F.mano] : [punto(s, pr.en)];
+          ps.forEach((q, i) => { els[i].setAttribute('cx', q[0]); els[i].setAttribute('cy', q[1]); });
+        }
+      }
       if (pesas.length) [N.mano, F.mano].forEach((m, i) => { pesas[i].setAttribute('cx', m[0]); pesas[i].setAttribute('cy', m[1]); });
     },
   };
