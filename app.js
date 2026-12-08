@@ -188,4 +188,16 @@ addEventListener('beforeinstallprompt', (e) => {
 addEventListener('hashchange', router);
 router();
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  // Si llega una versión nueva del service worker, recarga sola una vez (sin "forzar").
+  const habiaSW = !!navigator.serviceWorker.controller;
+  let recargado = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (habiaSW && !recargado) { recargado = true; location.reload(); }
+  });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+    .then((reg) => document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') reg.update();
+    }))
+    .catch(() => {});
+}
